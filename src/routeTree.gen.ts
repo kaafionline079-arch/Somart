@@ -9,50 +9,194 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as MarketingRouteImport } from './routes/_marketing'
+import { Route as MarketingIndexRouteImport } from './routes/_marketing.index'
+import { Route as MarketingProductsRouteImport } from './routes/_marketing.products'
+import { Route as MarketingContactRouteImport } from './routes/_marketing.contact'
+import { Route as MarketingCategoriesRouteImport } from './routes/_marketing.categories'
+import { Route as MarketingAboutRouteImport } from './routes/_marketing.about'
+import { Route as MarketingProductsIdRouteImport } from './routes/_marketing.products.$id'
 
-const IndexRoute = IndexRouteImport.update({
+const MarketingRoute = MarketingRouteImport.update({
+  id: '/_marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingIndexRoute = MarketingIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingProductsRoute = MarketingProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingContactRoute = MarketingContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingCategoriesRoute = MarketingCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingAboutRoute = MarketingAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => MarketingRoute,
+} as any)
+const MarketingProductsIdRoute = MarketingProductsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => MarketingProductsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof MarketingIndexRoute
+  '/about': typeof MarketingAboutRoute
+  '/categories': typeof MarketingCategoriesRoute
+  '/contact': typeof MarketingContactRoute
+  '/products': typeof MarketingProductsRouteWithChildren
+  '/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/about': typeof MarketingAboutRoute
+  '/categories': typeof MarketingCategoriesRoute
+  '/contact': typeof MarketingContactRoute
+  '/products': typeof MarketingProductsRouteWithChildren
+  '/': typeof MarketingIndexRoute
+  '/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_marketing': typeof MarketingRouteWithChildren
+  '/_marketing/about': typeof MarketingAboutRoute
+  '/_marketing/categories': typeof MarketingCategoriesRoute
+  '/_marketing/contact': typeof MarketingContactRoute
+  '/_marketing/products': typeof MarketingProductsRouteWithChildren
+  '/_marketing/': typeof MarketingIndexRoute
+  '/_marketing/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/categories'
+    | '/contact'
+    | '/products'
+    | '/products/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/about'
+    | '/categories'
+    | '/contact'
+    | '/products'
+    | '/'
+    | '/products/$id'
+  id:
+    | '__root__'
+    | '/_marketing'
+    | '/_marketing/about'
+    | '/_marketing/categories'
+    | '/_marketing/contact'
+    | '/_marketing/products'
+    | '/_marketing/'
+    | '/_marketing/products/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  MarketingRoute: typeof MarketingRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_marketing': {
+      id: '/_marketing'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof MarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_marketing/': {
+      id: '/_marketing/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof MarketingIndexRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/products': {
+      id: '/_marketing/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof MarketingProductsRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/contact': {
+      id: '/_marketing/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof MarketingContactRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/categories': {
+      id: '/_marketing/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof MarketingCategoriesRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/about': {
+      id: '/_marketing/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof MarketingAboutRouteImport
+      parentRoute: typeof MarketingRoute
+    }
+    '/_marketing/products/$id': {
+      id: '/_marketing/products/$id'
+      path: '/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof MarketingProductsIdRouteImport
+      parentRoute: typeof MarketingProductsRoute
     }
   }
 }
 
+interface MarketingProductsRouteChildren {
+  MarketingProductsIdRoute: typeof MarketingProductsIdRoute
+}
+
+const MarketingProductsRouteChildren: MarketingProductsRouteChildren = {
+  MarketingProductsIdRoute: MarketingProductsIdRoute,
+}
+
+const MarketingProductsRouteWithChildren =
+  MarketingProductsRoute._addFileChildren(MarketingProductsRouteChildren)
+
+interface MarketingRouteChildren {
+  MarketingAboutRoute: typeof MarketingAboutRoute
+  MarketingCategoriesRoute: typeof MarketingCategoriesRoute
+  MarketingContactRoute: typeof MarketingContactRoute
+  MarketingProductsRoute: typeof MarketingProductsRouteWithChildren
+  MarketingIndexRoute: typeof MarketingIndexRoute
+}
+
+const MarketingRouteChildren: MarketingRouteChildren = {
+  MarketingAboutRoute: MarketingAboutRoute,
+  MarketingCategoriesRoute: MarketingCategoriesRoute,
+  MarketingContactRoute: MarketingContactRoute,
+  MarketingProductsRoute: MarketingProductsRouteWithChildren,
+  MarketingIndexRoute: MarketingIndexRoute,
+}
+
+const MarketingRouteWithChildren = MarketingRoute._addFileChildren(
+  MarketingRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  MarketingRoute: MarketingRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
