@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SellerRouteImport } from './routes/seller'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -25,6 +26,11 @@ import { Route as MarketingCategoriesRouteImport } from './routes/_marketing.cat
 import { Route as MarketingAboutRouteImport } from './routes/_marketing.about'
 import { Route as MarketingProductsIdRouteImport } from './routes/_marketing.products.$id'
 
+const SellerRoute = SellerRouteImport.update({
+  id: '/seller',
+  path: '/seller',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/seller': typeof SellerRoute
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/seller': typeof SellerRoute
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/seller': typeof SellerRoute
   '/_marketing/about': typeof MarketingAboutRoute
   '/_marketing/categories': typeof MarketingCategoriesRoute
   '/_marketing/contact': typeof MarketingContactRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/login'
     | '/register'
+    | '/seller'
     | '/about'
     | '/categories'
     | '/contact'
@@ -170,6 +180,7 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/register'
+    | '/seller'
     | '/about'
     | '/categories'
     | '/contact'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/login'
     | '/register'
+    | '/seller'
     | '/_marketing/about'
     | '/_marketing/categories'
     | '/_marketing/contact'
@@ -205,10 +217,18 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  SellerRoute: typeof SellerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/seller': {
+      id: '/seller'
+      path: '/seller'
+      fullPath: '/seller'
+      preLoaderRoute: typeof SellerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -373,6 +393,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  SellerRoute: SellerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
