@@ -13,9 +13,17 @@ import { Route as SellerRouteImport } from './routes/seller'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as MarketingRouteImport } from './routes/_marketing'
+import { Route as SellerIndexRouteImport } from './routes/seller.index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as MarketingIndexRouteImport } from './routes/_marketing.index'
+import { Route as SellerSubscriptionRouteImport } from './routes/seller.subscription'
+import { Route as SellerSettingsRouteImport } from './routes/seller.settings'
+import { Route as SellerProductsRouteImport } from './routes/seller.products'
+import { Route as SellerOrdersRouteImport } from './routes/seller.orders'
+import { Route as SellerAnalyticsRouteImport } from './routes/seller.analytics'
+import { Route as SellerAddRouteImport } from './routes/seller.add'
 import { Route as DashboardWishlistRouteImport } from './routes/dashboard.wishlist'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
 import { Route as DashboardOrdersRouteImport } from './routes/dashboard.orders'
@@ -46,9 +54,19 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketingRoute = MarketingRouteImport.update({
   id: '/_marketing',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SellerIndexRoute = SellerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SellerRoute,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
@@ -59,6 +77,36 @@ const MarketingIndexRoute = MarketingIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => MarketingRoute,
+} as any)
+const SellerSubscriptionRoute = SellerSubscriptionRouteImport.update({
+  id: '/subscription',
+  path: '/subscription',
+  getParentRoute: () => SellerRoute,
+} as any)
+const SellerSettingsRoute = SellerSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SellerRoute,
+} as any)
+const SellerProductsRoute = SellerProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => SellerRoute,
+} as any)
+const SellerOrdersRoute = SellerOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => SellerRoute,
+} as any)
+const SellerAnalyticsRoute = SellerAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => SellerRoute,
+} as any)
+const SellerAddRoute = SellerAddRouteImport.update({
+  id: '/add',
+  path: '/add',
+  getParentRoute: () => SellerRoute,
 } as any)
 const DashboardWishlistRoute = DashboardWishlistRouteImport.update({
   id: '/wishlist',
@@ -108,10 +156,11 @@ const MarketingProductsIdRoute = MarketingProductsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof MarketingIndexRoute
+  '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
-  '/seller': typeof SellerRoute
+  '/seller': typeof SellerRouteWithChildren
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -120,13 +169,20 @@ export interface FileRoutesByFullPath {
   '/dashboard/orders': typeof DashboardOrdersRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/seller/add': typeof SellerAddRoute
+  '/seller/analytics': typeof SellerAnalyticsRoute
+  '/seller/orders': typeof SellerOrdersRoute
+  '/seller/products': typeof SellerProductsRoute
+  '/seller/settings': typeof SellerSettingsRoute
+  '/seller/subscription': typeof SellerSubscriptionRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/seller/': typeof SellerIndexRoute
   '/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRoutesByTo {
+  '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
-  '/seller': typeof SellerRoute
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -135,17 +191,25 @@ export interface FileRoutesByTo {
   '/dashboard/orders': typeof DashboardOrdersRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/seller/add': typeof SellerAddRoute
+  '/seller/analytics': typeof SellerAnalyticsRoute
+  '/seller/orders': typeof SellerOrdersRoute
+  '/seller/products': typeof SellerProductsRoute
+  '/seller/settings': typeof SellerSettingsRoute
+  '/seller/subscription': typeof SellerSubscriptionRoute
   '/': typeof MarketingIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/seller': typeof SellerIndexRoute
   '/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_marketing': typeof MarketingRouteWithChildren
+  '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
-  '/seller': typeof SellerRoute
+  '/seller': typeof SellerRouteWithChildren
   '/_marketing/about': typeof MarketingAboutRoute
   '/_marketing/categories': typeof MarketingCategoriesRoute
   '/_marketing/contact': typeof MarketingContactRoute
@@ -154,14 +218,22 @@ export interface FileRoutesById {
   '/dashboard/orders': typeof DashboardOrdersRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/wishlist': typeof DashboardWishlistRoute
+  '/seller/add': typeof SellerAddRoute
+  '/seller/analytics': typeof SellerAnalyticsRoute
+  '/seller/orders': typeof SellerOrdersRoute
+  '/seller/products': typeof SellerProductsRoute
+  '/seller/settings': typeof SellerSettingsRoute
+  '/seller/subscription': typeof SellerSubscriptionRoute
   '/_marketing/': typeof MarketingIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/seller/': typeof SellerIndexRoute
   '/_marketing/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/dashboard'
     | '/login'
     | '/register'
@@ -174,13 +246,20 @@ export interface FileRouteTypes {
     | '/dashboard/orders'
     | '/dashboard/profile'
     | '/dashboard/wishlist'
+    | '/seller/add'
+    | '/seller/analytics'
+    | '/seller/orders'
+    | '/seller/products'
+    | '/seller/settings'
+    | '/seller/subscription'
     | '/dashboard/'
+    | '/seller/'
     | '/products/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/admin'
     | '/login'
     | '/register'
-    | '/seller'
     | '/about'
     | '/categories'
     | '/contact'
@@ -189,12 +268,20 @@ export interface FileRouteTypes {
     | '/dashboard/orders'
     | '/dashboard/profile'
     | '/dashboard/wishlist'
+    | '/seller/add'
+    | '/seller/analytics'
+    | '/seller/orders'
+    | '/seller/products'
+    | '/seller/settings'
+    | '/seller/subscription'
     | '/'
     | '/dashboard'
+    | '/seller'
     | '/products/$id'
   id:
     | '__root__'
     | '/_marketing'
+    | '/admin'
     | '/dashboard'
     | '/login'
     | '/register'
@@ -207,17 +294,25 @@ export interface FileRouteTypes {
     | '/dashboard/orders'
     | '/dashboard/profile'
     | '/dashboard/wishlist'
+    | '/seller/add'
+    | '/seller/analytics'
+    | '/seller/orders'
+    | '/seller/products'
+    | '/seller/settings'
+    | '/seller/subscription'
     | '/_marketing/'
     | '/dashboard/'
+    | '/seller/'
     | '/_marketing/products/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   MarketingRoute: typeof MarketingRouteWithChildren
+  AdminRoute: typeof AdminRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
-  SellerRoute: typeof SellerRoute
+  SellerRoute: typeof SellerRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -250,12 +345,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_marketing': {
       id: '/_marketing'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof MarketingRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/seller/': {
+      id: '/seller/'
+      path: '/'
+      fullPath: '/seller/'
+      preLoaderRoute: typeof SellerIndexRouteImport
+      parentRoute: typeof SellerRoute
     }
     '/dashboard/': {
       id: '/dashboard/'
@@ -270,6 +379,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof MarketingIndexRouteImport
       parentRoute: typeof MarketingRoute
+    }
+    '/seller/subscription': {
+      id: '/seller/subscription'
+      path: '/subscription'
+      fullPath: '/seller/subscription'
+      preLoaderRoute: typeof SellerSubscriptionRouteImport
+      parentRoute: typeof SellerRoute
+    }
+    '/seller/settings': {
+      id: '/seller/settings'
+      path: '/settings'
+      fullPath: '/seller/settings'
+      preLoaderRoute: typeof SellerSettingsRouteImport
+      parentRoute: typeof SellerRoute
+    }
+    '/seller/products': {
+      id: '/seller/products'
+      path: '/products'
+      fullPath: '/seller/products'
+      preLoaderRoute: typeof SellerProductsRouteImport
+      parentRoute: typeof SellerRoute
+    }
+    '/seller/orders': {
+      id: '/seller/orders'
+      path: '/orders'
+      fullPath: '/seller/orders'
+      preLoaderRoute: typeof SellerOrdersRouteImport
+      parentRoute: typeof SellerRoute
+    }
+    '/seller/analytics': {
+      id: '/seller/analytics'
+      path: '/analytics'
+      fullPath: '/seller/analytics'
+      preLoaderRoute: typeof SellerAnalyticsRouteImport
+      parentRoute: typeof SellerRoute
+    }
+    '/seller/add': {
+      id: '/seller/add'
+      path: '/add'
+      fullPath: '/seller/add'
+      preLoaderRoute: typeof SellerAddRouteImport
+      parentRoute: typeof SellerRoute
     }
     '/dashboard/wishlist': {
       id: '/dashboard/wishlist'
@@ -388,12 +539,36 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 )
 
+interface SellerRouteChildren {
+  SellerAddRoute: typeof SellerAddRoute
+  SellerAnalyticsRoute: typeof SellerAnalyticsRoute
+  SellerOrdersRoute: typeof SellerOrdersRoute
+  SellerProductsRoute: typeof SellerProductsRoute
+  SellerSettingsRoute: typeof SellerSettingsRoute
+  SellerSubscriptionRoute: typeof SellerSubscriptionRoute
+  SellerIndexRoute: typeof SellerIndexRoute
+}
+
+const SellerRouteChildren: SellerRouteChildren = {
+  SellerAddRoute: SellerAddRoute,
+  SellerAnalyticsRoute: SellerAnalyticsRoute,
+  SellerOrdersRoute: SellerOrdersRoute,
+  SellerProductsRoute: SellerProductsRoute,
+  SellerSettingsRoute: SellerSettingsRoute,
+  SellerSubscriptionRoute: SellerSubscriptionRoute,
+  SellerIndexRoute: SellerIndexRoute,
+}
+
+const SellerRouteWithChildren =
+  SellerRoute._addFileChildren(SellerRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   MarketingRoute: MarketingRouteWithChildren,
+  AdminRoute: AdminRoute,
   DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
-  SellerRoute: SellerRoute,
+  SellerRoute: SellerRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
