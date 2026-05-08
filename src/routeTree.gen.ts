@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketingRouteImport } from './routes/_marketing'
 import { Route as MarketingIndexRouteImport } from './routes/_marketing.index'
 import { Route as MarketingProductsRouteImport } from './routes/_marketing.products'
@@ -17,6 +19,16 @@ import { Route as MarketingCategoriesRouteImport } from './routes/_marketing.cat
 import { Route as MarketingAboutRouteImport } from './routes/_marketing.about'
 import { Route as MarketingProductsIdRouteImport } from './routes/_marketing.products.$id'
 
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketingRoute = MarketingRouteImport.update({
   id: '/_marketing',
   getParentRoute: () => rootRouteImport,
@@ -54,6 +66,8 @@ const MarketingProductsIdRoute = MarketingProductsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof MarketingIndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -61,6 +75,8 @@ export interface FileRoutesByFullPath {
   '/products/$id': typeof MarketingProductsIdRoute
 }
 export interface FileRoutesByTo {
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/about': typeof MarketingAboutRoute
   '/categories': typeof MarketingCategoriesRoute
   '/contact': typeof MarketingContactRoute
@@ -71,6 +87,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_marketing': typeof MarketingRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/_marketing/about': typeof MarketingAboutRoute
   '/_marketing/categories': typeof MarketingCategoriesRoute
   '/_marketing/contact': typeof MarketingContactRoute
@@ -82,6 +100,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
+    | '/register'
     | '/about'
     | '/categories'
     | '/contact'
@@ -89,6 +109,8 @@ export interface FileRouteTypes {
     | '/products/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/login'
+    | '/register'
     | '/about'
     | '/categories'
     | '/contact'
@@ -98,6 +120,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_marketing'
+    | '/login'
+    | '/register'
     | '/_marketing/about'
     | '/_marketing/categories'
     | '/_marketing/contact'
@@ -108,10 +132,26 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   MarketingRoute: typeof MarketingRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_marketing': {
       id: '/_marketing'
       path: ''
@@ -197,6 +237,8 @@ const MarketingRouteWithChildren = MarketingRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   MarketingRoute: MarketingRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
