@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Search, ShoppingCart, Heart, Bell, Menu, X, User } from "lucide-react";
+import { Search, ShoppingCart, Heart, Bell, Menu, X, User, LogOut } from "lucide-react";
 import { Logo } from "./Logo";
+import useAuth from "@/hooks/useAuth";
 
 const links = [
   { to: "/", label: "Home" },
@@ -15,6 +16,8 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -22,6 +25,15 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setDropdownOpen(false);
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
+  };
 
   return (
     <motion.header
@@ -60,21 +72,73 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-1 md:gap-2 ml-auto md:ml-0">
-            <IconBtn to="/dashboard/notifications" icon={Bell} badge={3} />
-            <IconBtn to="/dashboard/wishlist" icon={Heart} />
-            <IconBtn to="/dashboard/orders" icon={ShoppingCart} badge={2} />
-            <Link
-              to="/login"
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white rounded-lg hover:bg-white/5 transition"
-            >
-              <User className="h-4 w-4" /> Login
-            </Link>
-            <Link
-              to="/register"
-              className="hidden sm:inline-flex relative items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-xl gradient-primary hover:scale-[1.03] transition shadow-lg shadow-cyan-500/20"
-            >
-              Get Started
-            </Link>
+            {isAuthenticated && (
+              <>
+                <IconBtn to="/dashboard/notifications" icon={Bell} badge={3} />
+                <IconBtn to="/dashboard/wishlist" icon={Heart} />
+                <IconBtn to="/dashboard/orders" icon={ShoppingCart} badge={2} />
+              </>
+            )}
+            
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  className="hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white rounded-lg hover:bg-white/5 transition"
+                >
+                  <div className="w-6 h-6 rounded-full bg-cyan-500/30 flex items-center justify-center">
+                    <span className="text-xs font-semibold">{user?.fullName?.charAt(0) || 'U'}</span>
+                  </div>
+                  {user?.fullName || 'User'}
+                </button>
+                
+                <AnimatePresence>
+                  {dropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      className="absolute top-full right-0 mt-2 w-48 glass-strong rounded-xl p-2 shadow-xl"
+                    >
+                      <Link
+                        to="/dashboard/profile"
+                        className="block w-full text-left px-4 py-2 text-sm text-slate-200 hover:text-white hover:bg-white/5 rounded-lg transition"
+                      >
+                        Profile
+                      </Link>
+                      <Link
+                        to="/dashboard/settings"
+                        className="block w-full text-left px-4 py-2 text-sm text-slate-200 hover:text-white hover:bg-white/5 rounded-lg transition"
+                      >
+                        Settings
+                      </Link>
+                      <button
+                        onClick={handleLogout}
+                        className="w-full text-left px-4 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-white/5 rounded-lg transition flex items-center gap-2"
+                      >
+                        <LogOut className="h-4 w-4" /> Logout
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white rounded-lg hover:bg-white/5 transition"
+                >
+                  <User className="h-4 w-4" /> Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="hidden sm:inline-flex relative items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-xl gradient-primary hover:scale-[1.03] transition shadow-lg shadow-cyan-500/20"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
+            
             <button
               onClick={() => setOpen((v) => !v)}
               className="lg:hidden p-2 rounded-lg hover:bg-white/5 text-slate-200"
